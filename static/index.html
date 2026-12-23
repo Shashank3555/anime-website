@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnimePortal — Futuristic Anime Discovery & Watch Portal</title>
+  <meta name="description" content="Explore thousands of anime with precision genre, year, season, format and score filters. Track episodes, watch official trailers and streams in a luxury futuristic interface." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+</head>
+<body>
+  <!-- Boot Portal Intro -->
+  <div id="boot-veil" class="boot-veil" aria-hidden="true">
+    <div class="boot-core">
+      <div class="boot-ring ring-1"></div>
+      <div class="boot-ring ring-2"></div>
+      <div class="boot-ring ring-3"></div>
+      <div class="boot-logo">
+        <span class="boot-mark">AP</span>
+      </div>
+    </div>
+    <div class="boot-wordmark">ANIME<span>PORTAL</span></div>
+    <div class="boot-sub">INITIALIZING QUANTUM CATALOG</div>
+  </div>
+
+  <!-- Atmospheric Background Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="starfield-canvas"></canvas>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="grid-veil"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Subtle Cursor Glow (desktop) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Luxury Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#/home" class="brand" data-nav="home" aria-label="AnimePortal Home">
+        <div class="brand-glyph">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="url(#bGrad)" stroke-width="2" />
+            <path d="M18 9L25.5 23H10.5L18 9Z" fill="url(#bGrad)" fill-opacity="0.9"/>
+            <circle cx="18" cy="19.5" r="2.2" fill="#05060b"/>
+            <defs>
+              <linearGradient id="bGrad" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="0.5" stop-color="#7c5cff"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">anime<span>portal</span></span>
+          <span class="brand-tag">QUANTUM ARCHIVE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <button class="nav-link active" data-route="home">
+          <span class="nav-dot"></span>Home
+        </button>
+        <button class="nav-link" data-route="discover">
+          <span class="nav-dot"></span>Discover
+        </button>
+        <button class="nav-link" data-route="cartoons">
+          <span class="nav-dot"></span>Cartoons
+        </button>
+        <button class="nav-link" data-route="schedule">
+          <span class="nav-dot"></span>Schedule
+        </button>
+        <button class="nav-link" data-route="vault">
+          <span class="nav-dot"></span>My Vault
+          <span id="nav-vault-count" class="nav-badge hidden">0</span>
+        </button>
+        <div class="nav-indicator" id="nav-indicator"></div>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="quick-search-wrap" id="quick-search-wrap">
+          <svg class="qs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input id="quick-search-input" type="text" placeholder="Search anime, genre, studio..." autocomplete="off" />
+          <kbd class="qs-kbd">/</kbd>
+          <div id="quick-search-results" class="quick-search-results hidden"></div>
+        </div>
+
+        <button id="btn-random" class="icon-pill" title="Surprise me with a top anime" aria-label="Random Anime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+        </button>
+
+        <button id="btn-system" class="icon-pill status-pill" title="API & System Status" aria-label="System Status">
+          <span class="status-led" id="global-status-led"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </button>
+
+        <button id="btn-mobile-menu" class="icon-pill mobile-only" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="mobile-nav hidden">
+      <button class="mobile-nav-link" data-route="home">Home</button>
+      <button class="mobile-nav-link" data-route="discover">Discover &amp; Filters</button>
+      <button class="mobile-nav-link" data-route="cartoons">Free Cartoons</button>
+      <button class="mobile-nav-link" data-route="schedule">Airing Schedule</button>
+      <button class="mobile-nav-link" data-route="vault">My Vault</button>
+    </div>
+  </header>
+
+  <!-- Cinema Lights-Off Dim Overlay -->
+  <div id="lights-overlay" class="lights-overlay hidden"></div>
+
+  <!-- Main Dynamic SPA Stage -->
+  <main id="app-main" class="app-main"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-name">anime<span>portal</span></div>
+        <p>Futuristic anime discovery, episode tracking &amp; luxury watch theater powered by AniList GraphQL, Kitsu Edge &amp; FastAPI + SQLite.</p>
+      </div>
+      <div class="footer-links">
+        <button data-route="discover">Explore Catalog</button>
+        <button data-route="cartoons">Free Cartoons</button>
+        <button data-route="schedule">Airing Calendar</button>
+        <button data-route="vault">My Vault</button>
+        <button id="footer-status-btn">API Telemetry</button>
+        <button id="footer-shortcuts-btn">Shortcuts</button>
+      </div>
+      <div class="footer-meta">
+        <span>Data &amp; official streaming links courtesy of AniList, Kitsu &amp; respective licensors.</span>
+        <span class="mono" id="footer-api-tag">API • CONNECTING</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Portal -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" id="modal-panel"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
